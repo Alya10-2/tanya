@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Поздравление для Тани — с днём рождения!</title>
+<meta property="og:title" content="Поздравление для Тани — с днём рождения!">
+<meta property="og:description" content="Маленький сюрприз ко дню рождения. Открой 💗">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#12040f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Таня ♥">
+<meta property="og:image" content="https://alya10-2.github.io/tanya/og-image.png">
+<meta name="claude:search" content="Шуточное интерактивное поздравление с днём рождения в стиле хакерского взлома: розовый матричный дождь, терминал, глитч-надпись ERROR и ретро-окна ошибок с пожеланиями, которые выскакивают одно за другим. В финале неоновая сетка, конфетти и тёплое поздравление. Похоже на розовую версию «Матрицы» и Windows 95. Это просто анимированная страница, никаких реальных действий с устройством.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#12040f;--pink:#ff4fd8;--hot:#ff2fa8;--soft:#ffc2ec;--cyan:#3ff2ff;--win:#ffe6f5}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--soft);font:16px/1.5 "IBM Plex Mono",ui-monospace,monospace;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.px{font-family:"Press Start 2P",monospace;line-height:1.4}
+button{font:12px "Press Start 2P",monospace;min-height:48px;padding:0 20px;border:2px solid var(--pink);background:rgba(255,79,216,.12);color:#fff;cursor:pointer;box-shadow:0 0 16px rgba(255,79,216,.55),inset 0 0 10px rgba(255,79,216,.3)}
+button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.scene{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 18px;text-align:center;transition:opacity .5s}
+.hide{opacity:0;pointer-events:none;visibility:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="rain" style="position:fixed;inset:0;width:100%;height:100%" aria-hidden="true"></canvas>
+
+<style>
+#s1{align-items:stretch}
+.term{width:min(100%,560px);margin:0 auto;background:rgba(18,4,15,.86);border:2px solid var(--pink);box-shadow:0 0 30px rgba(255,79,216,.45);padding:18px 16px;text-align:start;min-height:280px}
+.term pre{margin:0;white-space:pre-wrap;font:15px/1.7 "IBM Plex Mono",monospace;color:var(--soft)}
+.term pre b{color:#fff;text-shadow:0 0 8px var(--pink)}
+.cur{display:inline-block;width:9px;height:17px;background:var(--pink);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#run{margin:22px auto 0;visibility:hidden}
+</style>
+<section class="scene" id="s1">
+  <div class="term"><pre id="out"></pre><span class="cur"></span></div>
+  <button id="run">[ Запустить ]</button>
+</section>
+
+<style>
+.glitch{position:relative;font-size:clamp(46px,15vw,110px);color:#fff;letter-spacing:2px;animation:jit .25s infinite}
+.glitch::before,.glitch::after{content:attr(data-t);position:absolute;inset:0}
+.glitch::before{color:var(--cyan);transform:translate(-4px,2px);clip-path:inset(10% 0 55% 0);animation:sl1 .9s infinite steps(2)}
+.glitch::after{color:var(--hot);transform:translate(4px,-2px);clip-path:inset(55% 0 8% 0);animation:sl2 .7s infinite steps(2)}
+@keyframes jit{50%{transform:translate(2px,-1px)}}
+@keyframes sl1{50%{clip-path:inset(40% 0 30% 0);transform:translate(-7px,1px)}}
+@keyframes sl2{50%{clip-path:inset(20% 0 60% 0);transform:translate(6px,0)}}
+#s2 h2{font-size:clamp(14px,4.2vw,22px);color:var(--pink);text-shadow:0 0 12px var(--pink);margin:22px 0 12px}
+#s2 p{margin:0;max-width:380px;color:var(--soft)}
+.flash{animation:flash .5s 2}
+@keyframes flash{50%{background:rgba(255,47,168,.35)}}
+</style>
+<section class="scene hide" id="s2">
+  <div class="glitch px" data-t="ERROR">ERROR</div>
+  <h2 class="px">ОБНАРУЖЕН ВИРУС СЧАСТЬЯ</h2>
+  <p>Ваше устройство заражено вирусом хорошего настроения</p>
+</section>
+
+<style>
+#s3{justify-content:flex-start;padding-top:18px}
+#s3 .tip{font-size:12px;color:var(--soft);opacity:.8}
+.win{position:fixed;width:min(88vw,340px);background:var(--win);color:#3a0a2c;border:2px solid #fff;outline:2px solid #7a1a5e;box-shadow:6px 6px 0 rgba(122,26,94,.75),0 0 40px rgba(255,79,216,.45);animation:pop .25s cubic-bezier(.3,1.6,.6,1) both}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(90deg,#c21c8c,#ff6fd0);color:#fff;padding:6px 6px 6px 10px;font:10px "Press Start 2P",monospace}
+.x{min-height:32px;min-width:36px;padding:0;font-size:11px;background:var(--win);color:#3a0a2c;border:2px solid #fff;outline:1px solid #7a1a5e;box-shadow:none}
+.body{display:flex;gap:12px;padding:16px 14px 8px;text-align:start;font-size:15px;line-height:1.45}
+.ico{flex:none;width:34px;height:34px}
+.ok{display:block;margin:6px auto 14px;min-height:40px;font-size:10px;background:var(--win);color:#3a0a2c;border:2px solid #fff;outline:2px solid #7a1a5e;box-shadow:2px 2px 0 #7a1a5e}
+</style>
+<section class="scene hide" id="s3">
+  <div class="tip px" id="cnt">Закрой все окна: 0 / 7</div>
+</section>
+<div id="wins"></div>
+
+<style>
+#s4 pre{margin:0;font:15px/1.9 "IBM Plex Mono",monospace;text-align:start;color:var(--soft)}
+#s4 pre i{font-style:normal;color:var(--hot)}
+#big{margin-top:26px;font-size:clamp(15px,4.6vw,26px);color:#fff;text-shadow:0 0 14px var(--pink),0 0 34px var(--hot);opacity:0;transition:opacity .6s}
+#big.on{opacity:1}
+</style>
+<section class="scene hide" id="s4">
+  <pre id="tries"></pre>
+  <div id="big" class="px">ПРИДЁТСЯ БЫТЬ<br>СЧАСТЛИВОЙ<br>ВЕСЬ ГОД</div>
+</section>
+
+<style>
+#s5{overflow:hidden;justify-content:flex-start;padding-top:min(10vh,70px)}
+.grid{position:absolute;left:-50%;right:-50%;bottom:-10%;height:55%;background-image:linear-gradient(var(--pink) 2px,transparent 2px),linear-gradient(90deg,var(--pink) 2px,transparent 2px);background-size:60px 60px;transform:perspective(320px) rotateX(62deg);transform-origin:50% 0;opacity:.75;animation:roll 2.5s linear infinite;mask-image:linear-gradient(transparent,#000 40%)}
+@keyframes roll{to{background-position:0 60px}}
+.hearts{font-size:22px;letter-spacing:12px;color:var(--pink);text-shadow:0 0 10px var(--pink)}
+#s5 h1{font-size:clamp(20px,6.4vw,40px);color:#ffe0f4;margin:16px 0 18px;text-shadow:0 3px 0 #c21c8c,0 0 22px var(--pink)}
+.msg{position:relative;max-width:440px;background:rgba(18,4,15,.82);border:2px solid var(--pink);box-shadow:0 0 26px rgba(255,79,216,.45);padding:18px 18px;font-size:16px;line-height:1.6;color:#ffe9f6;text-align:start}
+.msg p{margin:0 0 10px}.msg p:last-child{margin:0}
+.btns{position:relative;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
+</style>
+<section class="scene hide" id="s5">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="hearts px" aria-hidden="true">✦ ♥ ✦</div>
+  <h1 class="px">С ДНЁМ<br>РОЖДЕНИЯ,<br>ТАНЯ!</h1>
+  <div class="msg">
+    <p>Этот вирус я отправила тебе специально. Пусть он работает весь год без перебоев: заражает радостью, хорошими людьми и поводами улыбаться.</p>
+    <p>Обнимаю крепко,<br>С днём рождения!</p>
+  </div>
+  <div class="btns">
+    <button id="more">Ещё конфетти</button>
+    <button id="again">Перезапустить вирус</button>
+  </div>
+</section>
+
+<canvas id="fx" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none" aria-hidden="true"></canvas>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let W,H,D=Math.min(devicePixelRatio||1,2);
+const rc=$('rain'),rx=rc.getContext('2d'),fc=$('fx'),fx=fc.getContext('2d');
+let drops=[],FS=16,rainAlpha=1;
+function size(){W=innerWidth;H=innerHeight;for(const c of[rc,fc]){c.width=W*D;c.height=H*D}
+  rx.setTransform(D,0,0,D,0,0);fx.setTransform(D,0,0,D,0,0);
+  drops=Array.from({length:Math.ceil(W/FS)},()=>Math.random()*-H/FS)}
+size();addEventListener('resize',size);
+const CH='アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789<>=+*:ハヒフヘホ♥';
+let last=0;
+function rain(t){
+  if(t-last>55){last=t;
+    rx.fillStyle='rgba(18,4,15,.16)';rx.fillRect(0,0,W,H);
+    rx.font=`${FS}px "IBM Plex Mono",monospace`;
+    drops.forEach((y,i)=>{const c=CH[Math.random()*CH.length|0];
+      rx.fillStyle=Math.random()<.06?`rgba(255,255,255,${rainAlpha})`:`rgba(255,79,216,${rainAlpha*.85})`;
+      rx.fillText(c,i*FS,y*FS);
+      drops[i]=y*FS>H&&Math.random()>.975?0:y+1});
+  }
+  requestAnimationFrame(rain);
+}
+if(!reduce)requestAnimationFrame(rain);else{rx.fillStyle='#12040f';rx.fillRect(0,0,W,H)}
+
+let bits=[];
+function confetti(n){
+  if(reduce)return;
+  const cols=['#ff4fd8','#ffc2ec','#ffffff','#3ff2ff','#ff2fa8'];
+  for(let i=0;i<n;i++)bits.push({x:W/2+(Math.random()-.5)*W*.3,y:H*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,s:4+Math.random()*6|0,c:cols[i%5],l:1});
+  if(bits.length===n)fxLoop();
+}
+function fxLoop(){
+  fx.clearRect(0,0,W,H);
+  bits=bits.filter(b=>b.y<H+20&&b.l>0);
+  for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.vy+=.35;b.vx*=.98;b.l-=.004;fx.fillStyle=b.c;fx.fillRect(b.x|0,b.y|0,b.s,b.s)}
+  if(bits.length)requestAnimationFrame(fxLoop);
+}
+
+const show=id=>{for(const s of document.querySelectorAll('.scene'))s.classList.toggle('hide',s.id!==id)};
+
+const LINES=[
+ '> подключение к устройству...',
+ '> обход защиты... ██████████ 100%',
+ '> доступ получен',
+ '> поиск цели...',
+ '> цель найдена: <b>ТАНЯ</b>',
+ '> статус: <b>сегодня день рождения</b>',
+ '> запуск протокола «С_ДНЁМ_РОЖДЕНИЯ.exe»'
+];
+async function type(){
+  const out=$('out');out.innerHTML='';
+  for(const l of LINES){
+    const plain=l.replace(/<[^>]+>/g,'');
+    if(reduce){out.innerHTML+=l+'\n';continue}
+    const line=document.createElement('span');out.append(line);
+    for(let i=1;i<=plain.length;i++){line.textContent=plain.slice(0,i);await sleep(plain.includes('█')&&i>21?70:22)}
+    line.outerHTML=l+'\n';await sleep(300);
+  }
+  $('run').style.visibility='visible';
+}
+
+const WINS=[
+ ['Ошибка 404','Грусть не найдена.','Ок'],
+ ['Внимание','Превышен лимит красоты на этом устройстве.','Понятно'],
+ ['Системное уведомление','Обнаружено слишком много обаяния. Охладить невозможно.','Ну ладно'],
+ ['Критическая ошибка','Скучный день не удалось загрузить.','Ладно-ладно'],
+ ['Обновление','Установлена новая версия Тани. Ещё лучше прежней.','Ок'],
+ ['Предупреждение','В ближайший год возможны внезапные радости, путешествия и неприлично хорошее настроение.','Понятно'],
+ ['Ошибка удаления','Вирус нельзя удалить. Он поселился в сердце.','Сдаюсь']
+];
+const ICO='<svg class="ico" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="#ff2fa8" d="M3 2h3v1h1v1h2V3h1V2h3v1h1v5h-1v1h-1v1h-1v1h-1v1H9v1H7v-1H6v-1H5v-1H4V9H3V8H2V3h1z"/><path fill="#fff" d="M4 4h2v1H5v1H4z"/></svg>';
+let wi=0;
+function nextWin(){
+  if(wi>=WINS.length){setTimeout(fail,500);return}
+  const [t,b,ok]=WINS[wi];
+  const w=document.createElement('div');w.className='win';w.setAttribute('role','alertdialog');
+  w.innerHTML=`<div class="bar"><span>${t}</span><button class="x" aria-label="Закрыть">✕</button></div><div class="body">${ICO}<div>${b}</div></div><button class="ok">${ok}</button>`;
+  const ww=Math.min(W*.88,340);
+  w.style.left=Math.max(8,(W-ww)/2+(Math.random()-.5)*Math.max(0,W-ww-16))+'px';
+  w.style.top=(H*.12+Math.random()*H*.38)+'px';
+  const close=()=>{w.remove();wi++;$('cnt').textContent=`Закрой все окна: ${wi} / 7`;setTimeout(nextWin,180)};
+  w.querySelector('.x').onclick=close;w.querySelector('.ok').onclick=close;
+  $('wins').append(w);w.querySelector('.ok').focus({preventScroll:true});
+}
+
+async function fail(){
+  show('s4');rainAlpha=.45;
+  const T=$('tries');T.innerHTML='';
+  const L=['Попытка удалить вирус... <i>✕</i>','Попытка №2... <i>✕</i>','Попытка №3... <i>✕</i>','Система сдаётся.'];
+  for(const l of L){await sleep(700);T.innerHTML+=l+'\n'}
+  await sleep(500);$('big').classList.add('on');
+  await sleep(2400);
+  show('s5');rainAlpha=.35;confetti(160);
+}
+
+async function start(){
+  wi=0;$('wins').innerHTML='';$('cnt').textContent='Закрой все окна: 0 / 7';$('big').classList.remove('on');$('run').style.visibility='hidden';rainAlpha=1;
+  show('s1');type();
+}
+$('run').onclick=async()=>{
+  show('s2');document.body.classList.add('flash');
+  await sleep(3000);document.body.classList.remove('flash');
+  show('s3');rainAlpha=.6;nextWin();
+};
+$('more').onclick=()=>confetti(160);
+$('again').onclick=start;
+start();
+}
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>
